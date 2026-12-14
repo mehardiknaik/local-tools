@@ -1,0 +1,56 @@
+@use '../../styles/theme' as *;
+
+.dialog {
+  @include surface($bg);
+  box-shadow: $shadow-pop;
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  border-radius: $radius-lg;
+  color: $text;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  &[open] {
+    animation: pop 0.18s ease-out;
+  }
+
+  @include reduced-motion {
+    &[open] {
+      animation: none;
+    }
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 14px;
+  color: $text-muted;
+}
+
+.body {
+  margin-top: 16px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

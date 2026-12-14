@@ -1,0 +1,146 @@
+@use '../../styles/theme' as *;
+
+// Notice
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: $radius;
+  border: 1px solid;
+  font-size: 14px;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  p {
+    flex: 1;
+  }
+}
+
+.info {
+  background: $surface;
+  border-color: $border;
+  color: $text-muted;
+}
+
+.success {
+  background: alpha($success, 0.08);
+  border-color: alpha($success, 0.3);
+  color: $success;
+}
+
+.warning {
+  background: alpha($warning, 0.08);
+  border-color: alpha($warning, 0.3);
+  color: $warning;
+}
+
+.error {
+  background: alpha($danger, 0.08);
+  border-color: alpha($danger, 0.3);
+  color: $danger;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  @include focus-ring;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// Spinner
+
+.spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid $border-strong;
+  border-top-color: $primary;
+  animation: spin 0.8s linear infinite;
+
+  @include reduced-motion {
+    animation-duration: 2.4s;
+  }
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: $text-muted;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Progress
+
+.progress {
+  width: 100%;
+  height: 8px;
+  border-radius: $radius-pill;
+  background: $surface-2;
+  overflow: hidden;
+}
+
+.progress-sm {
+  height: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: $primary;
+  transition: width 0.2s linear;
+}
+
+// Badge
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: 12px;
+  font-weight: 500;
+  background: $surface-2;
+  border: 1px solid $border;
+  color: $text;
+}
+
+.badge-primary {
+  background: $accent;
+  border-color: alpha($primary, 0.3);
+  color: $accent-text;
+}
+
+.badge-success {
+  background: alpha($success, 0.1);
+  border-color: alpha($success, 0.3);
+  color: $success;
+}
+
+.badge-warning {
+  background: alpha($warning, 0.1);
+  border-color: alpha($warning, 0.3);
+  color: $warning;
+}

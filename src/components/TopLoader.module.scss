@@ -1,0 +1,36 @@
+@use '../styles/theme' as *;
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  height: 3px;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: $primary;
+}
+
+// Creep towards 85% while the page loads; it never reaches the end on its own.
+.loading {
+  width: 85%;
+  opacity: 1;
+  transition: width 8s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+
+// Run to the end, then fade out.
+.done {
+  width: 100%;
+  opacity: 0;
+  transition:
+    width 0.2s ease-out,
+    opacity 0.3s ease 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading,
+  .done {
+    transition: none;
+  }
+}

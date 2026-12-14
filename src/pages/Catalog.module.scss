@@ -1,0 +1,136 @@
+@use '../styles/theme' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 56px 16px 72px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.hero-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-lg;
+  background: $accent;
+  border: 1px solid alpha($primary, 0.25);
+  color: $accent-text;
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.subheading {
+  max-width: 560px;
+  font-size: 16px;
+  color: $text-muted;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @include from-sm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include from-lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.section-title {
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  counter-reset: step;
+
+  @include from-sm {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  li {
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: $radius;
+      background: $accent;
+      border: 1px solid alpha($primary, 0.25);
+      color: $accent-text;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  p {
+    font-size: 14px;
+    color: $text-muted;
+  }
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+
+.category-icon {
+  color: $primary;
+}

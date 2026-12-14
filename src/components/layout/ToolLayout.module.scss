@@ -1,0 +1,61 @@
+@use '../../styles/theme' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 14px;
+  color: $text-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: $radius;
+  background: $accent;
+  border: 1px solid alpha($primary, 0.25);
+  color: $accent-text;
+}
+
+.title {
+  font-size: clamp(24px, 4vw, 30px);
+  font-weight: 600;
+}
+
+.desc {
+  color: $text-muted;
+  font-size: 15px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: $text-muted;
+}

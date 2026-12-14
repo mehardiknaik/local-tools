@@ -1,0 +1,20 @@
+@use '../styles/theme' as *;
+
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: 24px 16px;
+}
+
+.card {
+  align-items: center;
+  max-width: 420px;
+  text-align: center;
+}
+
+.code {
+  font-size: 64px;
+  font-weight: 600;
+  color: $primary;
+}

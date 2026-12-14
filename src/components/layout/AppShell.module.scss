@@ -1,0 +1,330 @@
+@use '../../styles/theme' as *;
+
+$rail-width: 64px;
+
+/// Styles for the collapsed sidebar (icons only). Applies from 640px wide when
+/// html[data-sidebar='collapsed'] is set, see src/lib/sidebar.ts.
+@mixin collapsed {
+  @include from-sm {
+    :global(:root[data-sidebar='collapsed']) & {
+      @content;
+    }
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Drawer open on a narrow screen: lock the page behind it.
+@media (max-width: #{$bp-sm - 1px}) {
+  :global(:root[data-drawer='open']) {
+    overflow: hidden;
+  }
+}
+
+.shell {
+  min-height: 100vh;
+  // Never scroll sideways while the sidebar width animates. clip (not hidden)
+  // keeps position: sticky working for the top bar.
+  overflow-x: clip;
+}
+
+// ── Top bar: narrow screens only (below 640px) ────────────────────────────────────────────
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: $header-height;
+  padding: 0 12px;
+  background: $bg;
+  border-bottom: 1px solid $border;
+
+  @include from-sm {
+    display: none;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: $text;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: $radius-sm;
+  @include focus-ring;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-sm;
+  background: $primary;
+  color: $on-primary;
+}
+
+// ── Sidebar ─────────────────────────────────────────────────────────────────
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: $sidebar-width;
+  max-width: 85vw;
+  padding: 16px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  // Labels are wider than the sidebar while it expands; cut them off instead
+  // of showing a horizontal scrollbar.
+  overflow-x: hidden;
+  background: $bg;
+  border-right: 1px solid $border;
+
+  // Narrow screens: a drawer, off screen until opened.
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+
+  @include from-sm {
+    transform: none;
+    visibility: visible;
+    transition: width 0.2s ease;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include collapsed {
+    width: $rail-width;
+    padding: 16px 10px;
+  }
+}
+
+/** Text next to an icon; hidden (but still read by screen readers) when collapsed. */
+.label {
+  @include collapsed {
+    @include visually-hidden;
+  }
+}
+
+.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.25s ease;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+
+  @include from-sm {
+    display: none;
+  }
+}
+
+.backdrop-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 6px;
+
+  @include collapsed {
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+  }
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  @include collapsed {
+    flex-direction: column;
+  }
+}
+
+.topbar-actions {
+  margin-left: auto;
+}
+
+// From 640px: the theme and collapse buttons sit in the sidebar head; on
+// narrower screens the theme toggle is in the top bar instead.
+.desktop-only {
+  display: none !important;
+
+  @include from-sm {
+    display: inline-flex !important;
+  }
+}
+
+.close-button {
+  @include from-sm {
+    display: none !important;
+  }
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  font-size: 14px;
+  color: $text-muted;
+  text-decoration: none;
+  // One line, so labels do not reflow while the sidebar width animates.
+  white-space: nowrap;
+  transition:
+    background $transition,
+    color $transition,
+    border-color $transition;
+  @include focus-ring;
+
+  &:hover {
+    color: $text;
+    background: $surface-2;
+  }
+
+  @include collapsed {
+    justify-content: center;
+    padding: 9px 0;
+  }
+}
+
+.group-title {
+  font-weight: 600;
+  color: $text;
+}
+
+.tools {
+  list-style: none;
+  margin: 0 0 0 20px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  @include collapsed {
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+.tool-link {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.active {
+  color: $text;
+  background: $surface-2;
+  font-weight: 500;
+
+  svg {
+    color: $primary;
+  }
+
+  &:hover {
+    background: $secondary-hover;
+  }
+}
+
+.footer {
+  margin-top: auto;
+  // Keep the full width while the sidebar animates, so the text does not
+  // re-wrap into many lines; the sidebar clips what does not fit yet.
+  min-width: calc(#{$sidebar-width} - 24px);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border;
+  background: $surface;
+  font-size: 12px;
+  color: $text-muted;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @include collapsed {
+    min-width: 0;
+    justify-content: center;
+    padding: 10px 0;
+
+    svg {
+      margin-top: 0;
+    }
+  }
+}
+
+// ── Content ─────────────────────────────────────────────────────────────────
+
+.main {
+  min-width: 0;
+
+  @include from-sm {
+    margin-left: $sidebar-width;
+    transition: margin-left 0.2s ease;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include collapsed {
+    margin-left: $rail-width;
+  }
+}

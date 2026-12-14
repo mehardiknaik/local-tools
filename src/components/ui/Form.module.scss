@@ -1,0 +1,130 @@
+@use '../../styles/theme' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 12px;
+  color: $text-muted;
+}
+
+.control {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: $radius;
+  border: 1px solid $border;
+  background: $bg;
+  color: $text;
+  font-size: 14px;
+  transition:
+    border-color $transition,
+    box-shadow $transition;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px alpha($primary, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $danger;
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// Switch
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+
+  // Material 3 switch. Off: outlined track, small knob in the outline colour.
+  // On: primary track, larger knob in the on-primary colour. Both come from
+  // the theme, so they keep their contrast in light and dark.
+  input {
+    appearance: none;
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: $radius-pill;
+    background: $surface-hover;
+    border: 2px solid $border-strong;
+    cursor: pointer;
+    transition:
+      background $transition,
+      border-color $transition;
+    @include focus-ring;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: $border-strong;
+      transform: translateY(-50%);
+      transition:
+        left $transition,
+        width $transition,
+        height $transition,
+        background $transition;
+    }
+
+    &:checked {
+      background: $primary;
+      border-color: $primary;
+
+      &::after {
+        left: 22px;
+        width: 16px;
+        height: 16px;
+        background: $on-primary;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+  }
+}
