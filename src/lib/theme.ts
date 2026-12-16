@@ -13,8 +13,9 @@ const systemTheme = (): Theme =>
 /** The theme in use: the saved choice, else the system preference. */
 const readTheme = (): Theme => {
   const set = document.documentElement.dataset.theme;
-  document?.querySelector('meta[name="theme-color"]')?.setAttribute("content", set === 'dark' ? '#4f378b' : '#eaddff');
-  return set === 'light' || set === 'dark' ? set : systemTheme();
+  const theme: Theme = set === 'light' || set === 'dark' ? set : systemTheme();
+  document?.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === 'dark' ? '#4f378b' : '#eaddff');
+  return theme
 };
 
 export const setTheme = (theme: Theme) => {
