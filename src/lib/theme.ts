@@ -13,6 +13,7 @@ const systemTheme = (): Theme =>
 /** The theme in use: the saved choice, else the system preference. */
 const readTheme = (): Theme => {
   const set = document.documentElement.dataset.theme;
+  document?.querySelector('meta[name="theme-color"]')?.setAttribute("content", set === 'light' ? '#eaddff' : '#4f378b');
   return set === 'light' || set === 'dark' ? set : systemTheme();
 };
 

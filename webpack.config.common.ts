@@ -96,7 +96,8 @@ const clientConfig: Configuration = {
         viewport: 'width=device-width, initial-scale=1.0',
         "color-scheme": 'light dark',
         "application-name": pkg.name,
-        "format-detection": 'telephone=no'
+        "format-detection": 'telephone=no',
+        "theme-color": '#eaddff'
       },
       minify: {
         collapseWhitespace: true,
