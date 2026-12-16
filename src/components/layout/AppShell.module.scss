@@ -91,11 +91,9 @@ $rail-width: 64px;
   width: $sidebar-width;
   max-width: 85vw;
   padding: 16px 12px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  // Labels are wider than the sidebar while it expands; cut them off instead
-  // of showing a horizontal scrollbar.
-  overflow-x: hidden;
+  // Only the category list scrolls (see .categories). Labels are wider than
+  // the sidebar while it expands; cut them off instead of scrolling.
+  overflow: hidden;
   background: $bg;
   border-right: 1px solid $border;
 
@@ -202,12 +200,39 @@ $rail-width: 64px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  // Take the space between the head and the footer, and let .categories
+  // shrink below its content height so it can scroll.
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/** The category groups: the one part of the sidebar that scrolls. */
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  // Room for the links' focus rings, which the scroll area would clip.
+  margin: -4px;
+  padding: 4px;
 }
 
 .group {
   display: flex;
   flex-direction: column;
   gap: 2px;
+
+  @include collapsed {
+    &:not(:first-child) {
+      border-top: 1px solid currentColor;
+    }
+
+  }
 }
 
 .link {
@@ -236,6 +261,13 @@ $rail-width: 64px;
   @include collapsed {
     justify-content: center;
     padding: 9px 0;
+  }
+}
+
+// Collapsed, the logo already links home: drop the "All tools" link.
+.home-link {
+  @include collapsed {
+    display: none;
   }
 }
 

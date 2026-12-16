@@ -5,9 +5,9 @@ import style from './ToolCard.module.scss';
 
 /** Link to a tool, as a card. */
 const ToolCard = ({ tool }: { tool: Tool }) => (
-  <Link to={tool.href} className={cx(cardClass(true), style.card)}>
+  <Link to={`/${tool.categoryId}/${tool.slug}`} className={cx(cardClass(true), style.card)}>
     <span className={style.icon}>
-      <Icon name={tool.icon} size={26} />
+      <Icon name={tool.icon} size={20} />
     </span>
     <span className={style.name}>{tool.name}</span>
     <span className={style.desc}>{tool.desc}</span>

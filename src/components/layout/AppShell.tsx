@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { Suspense, useEffect, useId, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { Button, Icon, cx } from '@/components/ui';
 import { categories, site } from '@/data/data';
@@ -7,6 +7,7 @@ import { setSidebarCollapsed, useSidebarCollapsed } from '@/lib/sidebar';
 import { ThemeToggle } from './ThemeToggle';
 import style from './AppShell.module.scss';
 import { ErrorBoundary } from '../ErrorBoundary';
+import Breadcrumb from './Breadcrumb';
 
 /** Adds style.active to the link of the current page. */
 const linkClass =
@@ -52,7 +53,9 @@ const AppShell = () => {
 
   return (
     <div className={style.shell}>
-      <TopLoader />
+      <Suspense>
+        <TopLoader />
+      </Suspense>
 
       <header className={style.topbar}>
         <Button
@@ -102,44 +105,51 @@ const AppShell = () => {
         </div>
 
         <nav className={style.nav} onClick={close}>
-          <NavLink to="/" end className={linkClass()} title={tip('All tools')}>
+          <NavLink to="/" end className={linkClass(style.homeLink)}>
             <Icon name="home" size={18} /> <span className={style.label}>All tools</span>
           </NavLink>
 
-          {categories.map((category) => (
-            <div key={category.id} className={style.group}>
-              <NavLink
-                to={category.href}
-                end
-                className={linkClass(style.groupTitle)}
-                title={tip(category.title)}>
-                <Icon name={category.icon} size={18} />{' '}
-                <span className={style.label}>{category.title}</span>
-              </NavLink>
-              <ul className={style.tools}>
-                {category.tools.map((tool) => (
-                  <li key={tool.id}>
-                    <NavLink
-                      to={tool.href}
-                      className={linkClass(style.toolLink)}
-                      title={tip(tool.name)}>
-                      <Icon name={tool.icon} size={16} />{' '}
-                      <span className={style.label}>{tool.name}</span>
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className={style.categories}>
+            {categories.map((category) => (
+              <div key={category.id} className={style.group}>
+                <NavLink
+                  to={category.id}
+                  end
+                  className={linkClass(style.groupTitle)}
+                  title={tip(category.title)}>
+                  <Icon weight={collapsed ? "bold" : "regular"} name={category.icon} size={18} />{' '}
+                  <span className={style.label}>{category.title}</span>
+                </NavLink>
+                <ul className={style.tools}>
+                  {category.tools.map((tool) => (
+                    <li key={tool.id}>
+                      <NavLink
+                        to={`${category.id}/${tool.slug}`}
+                        className={linkClass(style.toolLink)}
+                        title={tip(tool.name)}>
+                        <Icon name={tool.icon} size={16} />{' '}
+                        <span className={style.label}>{tool.name}</span>
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </nav>
 
-        <p className={style.footer} title={tip('Runs in your browser. Your files stay on your devices.')}>
+        <p
+          className={style.footer}
+          title={tip('Runs in your browser. Your files stay on your devices.')}>
           <Icon name="lock" size={14} />{' '}
-          <span className={style.label}>Runs in your browser. Your files stay on your devices.</span>
+          <span className={style.label}>
+            Runs in your browser. Your files stay on your devices.
+          </span>
         </p>
       </aside>
 
       <main className={style.main}>
+        <Breadcrumb />
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
 import { Icon } from '@/components/ui';
-import { getCategory, type Tool } from '@/data/data';
+import { type Tool } from '@/data/data';
 import Seo from '@/seo/Seo';
 import style from './ToolLayout.module.scss';
 
@@ -16,13 +15,9 @@ const ToolLayout = ({
   footer?: ReactNode;
   children: ReactNode;
 }) => {
-  const category = getCategory(tool.categoryId);
   return (
     <div className={style.page}>
       <Seo title={tool.pageTitle} description={tool.pageDesc} keywords={tool.keywords} />
-      <Link to={category.href} className={style.back}>
-        <Icon name="arrowLeft" size={16} /> {category.title}
-      </Link>
       <header className={style.hero}>
         <span className={style.heroIcon}>
           <Icon name={tool.icon} size={28} />

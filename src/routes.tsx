@@ -1,25 +1,54 @@
-import { lazy, type ComponentType } from 'react';
+import type { ComponentType } from 'react';
 import { generatePath, type RouteObject } from 'react-router';
 import AppShell from './components/layout/AppShell';
-import withSuspense from './HOC/withSuspense';
-import { PageLoading } from './components/TopLoader';
+import RouteError from './components/RouteError';
+import { done, start } from './components/TopLoader';
 import { allTools, categories } from '@/data/data';
 
-const page = <T extends object>(load: () => Promise<{ default: ComponentType<T> }>) =>
-  withSuspense(lazy(load), <PageLoading />);
+type PageModule<P> = Promise<{ default: ComponentType<P> }>;
 
-const Home = page(() => import(/* webpackChunkName: "page-home" */ '@/pages/Home'));
-const Category = page(() => import(/* webpackChunkName: "page-category" */ '@/pages/Category'));
-const NotFound = page(() => import(/* webpackChunkName: "page-404" */ '@/pages/NotFound'));
+/** Load a page module, showing the top loader while its chunk downloads. */
+async function loadPage<P>(load: () => PageModule<P>): Promise<ComponentType<P>> {
+  start();
+  try {
+    return (await load()).default;
+  } finally {
+    done();
+  }
+}
+
+/** Route `lazy` for a page without props. */
+const page =
+  (load: () => PageModule<object>): RouteObject['lazy'] =>
+  async () => ({ Component: await loadPage(load) });
+
+const loadCategory = () => import(/* webpackChunkName: "page-category" */ '@/pages/Category');
 
 /**
  * Page of each tool, by the tool's `id` in src/data/data.ts.
  * Add an entry here when you add a tool there.
  */
-const TOOL_PAGES: Record<string, ComponentType> = {
+const TOOL_PAGES: Record<string, RouteObject['lazy']> = {
   send: page(() => import(/* webpackChunkName: "tool-send" */ '@/pages/share/Send')),
   chat: page(() => import(/* webpackChunkName: "tool-chat" */ '@/pages/share/Chat')),
-  call: page(() => import(/* webpackChunkName: "tool-call" */ '@/pages/share/Call'))
+  call: page(() => import(/* webpackChunkName: "tool-call" */ '@/pages/share/Call')),
+  sip: page(() => import(/* webpackChunkName: "tool-sip" */ '@/pages/calculators/Sip')),
+  'step-up-sip': page(
+    () => import(/* webpackChunkName: "tool-step-up-sip" */ '@/pages/calculators/StepUpSip')
+  ),
+  lumpsum: page(() => import(/* webpackChunkName: "tool-lumpsum" */ '@/pages/calculators/Lumpsum')),
+  'goal-planner': page(
+    () => import(/* webpackChunkName: "tool-goal-planner" */ '@/pages/calculators/GoalPlanner')
+  ),
+  fd: page(() => import(/* webpackChunkName: "tool-fd" */ '@/pages/calculators/Fd')),
+  'compound-interest': page(
+    () =>
+      import(
+        /* webpackChunkName: "tool-compound-interest" */ '@/pages/calculators/CompoundInterest'
+      )
+  ),
+  emi: page(() => import(/* webpackChunkName: "tool-emi" */ '@/pages/calculators/Emi')),
+  whatsapp: page(() => import(/* webpackChunkName: "tool-whatsapp" */ '@/pages/messaging/WhatsApp'))
 };
 
 for (const tool of allTools) {
@@ -45,16 +74,41 @@ export const routes: RouteObject[] = [
   {
     path: '/',
     element: <AppShell />,
+    // Shell itself failed: show the error without the sidebar.
+    errorElement: <RouteError />,
     children: [
-      { path: '/', element: <Home /> },
-      ...categories.flatMap((category): RouteObject[] => [
-        { path: category.href, element: <Category id={category.id} /> },
-        ...category.tools.map((tool) => {
-          const ToolPage = TOOL_PAGES[tool.id];
-          return { path: tool.href, element: <ToolPage /> };
-        })
-      ]),
-      { path: '*', element: <NotFound /> }
+      {
+        // Pathless: a page that fails to load shows the error inside the shell.
+        errorElement: <RouteError />,
+        children: [
+          {
+            index: true,
+            lazy: page(() => import(/* webpackChunkName: "page-home" */ '@/pages/Home'))
+          },
+          // No element: a route without one renders its children in place.
+          ...categories.map(
+            (category): RouteObject => ({
+              path: category.id,
+              children: [
+                {
+                  index: true,
+                  lazy: async () => {
+                    const Category = await loadPage(loadCategory);
+                    return { element: <Category id={category.id} /> };
+                  }
+                },
+                ...category.tools.map(
+                  (tool): RouteObject => ({ path: tool.slug, lazy: TOOL_PAGES[tool.id] })
+                )
+              ]
+            })
+          ),
+          {
+            path: '*',
+            lazy: page(() => import(/* webpackChunkName: "page-404" */ '@/pages/NotFound'))
+          }
+        ]
+      }
     ]
   }
 ];

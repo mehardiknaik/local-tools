@@ -1,5 +1,6 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { use, useEffect, useSyncExternalStore } from 'react';
 import style from './TopLoader.module.scss';
+import { browser } from 'react-dom';
 
 type Status = 'idle' | 'loading' | 'done';
 
@@ -14,13 +15,13 @@ function setStatus(next: Status) {
   listeners.forEach((listener) => listener());
 }
 
-function start() {
+export function start() {
   active += 1;
   clearTimeout(resetTimer);
   if (active === 1) setStatus('loading');
 }
 
-function done() {
+export function done() {
   active = Math.max(0, active - 1);
   if (active > 0) return;
   setStatus('done');
@@ -35,6 +36,7 @@ const subscribe = (listener: () => void) => {
 
 /** Thin progress bar fixed to the top of the page. Render it once, e.g. in the layout. */
 export const TopLoader = () => {
+  use(browser())
   const current = useSyncExternalStore(
     subscribe,
     () => status,

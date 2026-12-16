@@ -4,11 +4,11 @@
  */
 import { StrictMode } from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
-import { StaticRouter } from 'react-router';
+import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router';
 import App from '@/App';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/seo/head';
 import { BASENAME, absoluteUrl, site } from '@/seo/site';
-import { getPrerenderPaths, NOT_FOUND_PATH } from '@/routes';
+import { getPrerenderPaths, NOT_FOUND_PATH, routes } from '@/routes';
 import '@/index.scss';
 
 /** What the build needs from a page's head: social image, sitemap entry. */
@@ -82,11 +82,19 @@ function readSeo(head: string, path: string): PageSeo {
 }
 
 export async function render(path: string): Promise<RenderResult> {
+  // The static handler runs each matched route's `lazy` before rendering.
+  const handler = createStaticHandler(routes, { basename: BASENAME });
+  const context = await handler.query(new Request(`http://localhost${BASENAME}${path}`));
+  if (context instanceof Response) {
+    throw new Error(`Route ${path} returned a Response (status ${context.status}); cannot prerender it`);
+  }
+  const router = createStaticRouter(handler.dataRoutes, context);
+
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <StaticRouter location={`${BASENAME}${path}`} basename={BASENAME}>
-        <App />
-      </StaticRouter>
+      <App>
+        <StaticRouterProvider router={router} context={context} hydrate={false} />
+      </App>
     </StrictMode>
   );
 

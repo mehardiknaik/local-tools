@@ -28,7 +28,7 @@ const Home = () => (
             <Icon name={category.icon} size={24} className={style.categoryIcon} />
             {category.title}
           </h2>
-          <Link to={category.href}>
+          <Link to={category.id}>
             View all <Icon name="arrowRight" size={14} />
           </Link>
         </div>

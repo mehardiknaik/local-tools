@@ -1,0 +1,41 @@
+@use '../../styles/theme' as *;
+
+.breadcrumb {
+  width: 100%;
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: $text-muted;
+}
+
+.separator {
+  display: inline-flex;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $text-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.current {
+  color: $text;
+  font-weight: 500;
+}

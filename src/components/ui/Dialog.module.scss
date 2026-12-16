@@ -3,7 +3,11 @@
 .dialog {
   @include surface($bg);
   box-shadow: $shadow-pop;
-  width: min(440px, calc(100vw - 32px));
+  // The global `* { margin: 0 }` reset removes the native auto margin that centres a modal.
+  margin: auto;
+  width: min(440px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
   padding: 24px;
   border-radius: $radius-lg;
   color: $text;

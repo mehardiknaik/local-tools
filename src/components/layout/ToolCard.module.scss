@@ -1,14 +1,20 @@
 @use '../../styles/theme' as *;
 
+// Compact card: overrides the card's default padding and spacing.
 .card {
-  min-height: 160px;
+  gap: 8px;
+  padding: 16px;
+
+  @include from-sm {
+    padding: 16px;
+  }
 }
 
 .icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: $radius;
   background: $accent;
   border: 1px solid alpha($primary, 0.25);
@@ -16,10 +22,11 @@
 }
 
 .name {
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .desc {
+  font-size: 13px;
   color: $text-muted;
 }

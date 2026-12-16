@@ -1,10 +1,7 @@
-import { useRoutes } from 'react-router';
-import { routes } from '@/routes';
+import type { ReactNode } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 
-const App = () => {
-  const element = useRoutes(routes);
-  return <HelmetProvider>{element}</HelmetProvider>;
-};
+/** Providers around the router. Routes live in src/routes.tsx. */
+const App = ({ children }: { children: ReactNode }) => <HelmetProvider>{children}</HelmetProvider>;
 
 export default App;

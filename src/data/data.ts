@@ -51,12 +51,10 @@ export interface CategoryInput {
 }
 
 export interface Tool extends ToolInput {
-  href: string;
   categoryId: string;
 }
 
 export interface ToolCategory extends Omit<CategoryInput, 'tools'> {
-  href: string;
   tools: Tool[];
 }
 
@@ -121,16 +119,139 @@ const CATEGORIES: CategoryInput[] = [
         keywords: ['video call', 'webrtc', 'peer to peer', 'screen share', 'private call']
       }
     ]
+  },
+  {
+    id: 'calculators',
+    title: 'Calculators',
+    icon: 'calculator',
+    pageTitle: 'Financial Calculators - SIP, Lumpsum, FD, Compound Interest and EMI',
+    pageDesc:
+      'Free SIP, step-up SIP, lumpsum, goal, FD, compound interest and loan EMI calculators with year-by-year charts and tables. Runs in your browser: nothing is sent anywhere.',
+    heading: 'Calculators',
+    subheading:
+      'Plan investments and loans: see what a SIP grows to, how interest compounds, and what a loan really costs.',
+    tools: [
+      {
+        id: 'sip',
+        slug: 'sip',
+        name: 'SIP Calculator',
+        icon: 'chartUp',
+        desc: 'What a monthly investment grows to',
+        pageTitle: 'SIP Calculator - Mutual Fund SIP Returns, Year by Year',
+        pageDesc:
+          'Calculate the future value of a monthly SIP: total invested, estimated returns and a year-by-year chart and table.',
+        keywords: ['sip calculator', 'mutual fund', 'sip returns', 'systematic investment plan']
+      },
+      {
+        id: 'step-up-sip',
+        slug: 'step-up-sip',
+        name: 'Step-up SIP',
+        icon: 'trendUp',
+        desc: 'A SIP that grows by a set percentage every year',
+        pageTitle: 'Step-up SIP Calculator - SIP With Yearly Increase',
+        pageDesc:
+          'Calculate the future value of a SIP whose monthly amount rises every year, with a year-by-year chart and table.',
+        keywords: ['step up sip', 'top up sip', 'sip with annual increase', 'mutual fund']
+      },
+      {
+        id: 'lumpsum',
+        slug: 'lumpsum',
+        name: 'Lumpsum Calculator',
+        icon: 'coins',
+        desc: 'What a one-time investment grows to',
+        pageTitle: 'Lumpsum Calculator - One-Time Investment Returns',
+        pageDesc:
+          'Calculate the future value of a one-time investment at an expected yearly return, with a year-by-year breakdown.',
+        keywords: ['lumpsum calculator', 'one time investment', 'mutual fund returns', 'cagr']
+      },
+      {
+        id: 'goal-planner',
+        slug: 'goal-planner',
+        name: 'Goal Planner',
+        icon: 'target',
+        desc: 'Monthly SIP needed to reach a target amount',
+        pageTitle: 'Goal Planner - Monthly SIP Needed for Your Target',
+        pageDesc:
+          'Find the monthly SIP needed to reach a goal amount in a set number of years at an expected return.',
+        keywords: ['goal planner', 'sip for goal', 'target amount', 'financial goal', 'reverse sip']
+      },
+      {
+        id: 'compound-interest',
+        slug: 'compound-interest',
+        name: 'Compound Interest',
+        icon: 'percent',
+        desc: 'Grow a deposit with yearly, quarterly or monthly compounding',
+        pageTitle: 'Compound Interest Calculator - Yearly, Quarterly, Monthly',
+        pageDesc:
+          'Calculate compound interest on a one-time deposit, compounded yearly, half-yearly, quarterly, monthly or daily, with a year-by-year breakdown.',
+        keywords: ['compound interest calculator', 'interest', 'fd', 'fixed deposit', 'compounding']
+      },
+      {
+        id: 'fd',
+        slug: 'fd',
+        name: 'FD Calculator',
+        icon: 'piggyBank',
+        desc: 'Maturity value of a fixed deposit',
+        pageTitle: 'FD Calculator - Fixed Deposit Maturity and Interest',
+        pageDesc:
+          'Calculate the maturity value and interest of a fixed deposit, compounded quarterly as banks do, year by year.',
+        keywords: [
+          'fd calculator',
+          'fixed deposit',
+          'fd interest',
+          'maturity value',
+          'bank deposit'
+        ]
+      },
+      {
+        id: 'emi',
+        slug: 'emi',
+        name: 'EMI Calculator',
+        icon: 'bank',
+        desc: 'Monthly instalment and total interest of a loan',
+        pageTitle: 'EMI Calculator - Home, Car and Personal Loan EMI',
+        pageDesc:
+          'Calculate the monthly EMI of a loan, the total interest and total payment, with a year-by-year amortization schedule.',
+        keywords: ['emi calculator', 'loan emi', 'home loan', 'car loan', 'amortization']
+      }
+    ]
+  },
+  {
+    id: 'messaging',
+    title: 'Messaging',
+    icon: 'chat',
+    pageTitle: 'Messaging Tools - WhatsApp Without Saving the Number',
+    pageDesc:
+      'Message any phone number on WhatsApp without adding it to your contacts. Runs in your browser: nothing is sent anywhere but WhatsApp.',
+    heading: 'Messaging',
+    subheading: 'Start a conversation with a number without saving it to your contacts first.',
+    tools: [
+      {
+        id: 'whatsapp',
+        slug: 'whatsapp',
+        name: 'WhatsApp Direct',
+        icon: 'whatsapp',
+        desc: 'Message a number on WhatsApp without saving it',
+        pageTitle: 'WhatsApp Direct - Message Without Saving the Number',
+        pageDesc:
+          'Open a WhatsApp chat with any phone number without adding it to your contacts. Pick a country code, add an optional message and keep a list of recent chats in your browser.',
+        keywords: [
+          'whatsapp without saving number',
+          'click to chat',
+          'wa.me link',
+          'whatsapp direct message',
+          'whatsapp link generator'
+        ]
+      }
+    ]
   }
 ];
 
 export const categories: ToolCategory[] = CATEGORIES.map(({ tools, ...category }) => ({
   ...category,
-  href: `/${category.id}`,
   tools: tools.map((tool) => ({
     ...tool,
-    categoryId: category.id,
-    href: `/${category.id}/${tool.slug}`
+    categoryId: category.id
   }))
 }));
 
