@@ -2,22 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mehardiknaik.github.io/local-tools/</loc>
-    <lastmod>2026-12-14T14:45:07.888Z</lastmod>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
   </url>
   <url>
     <loc>https://mehardiknaik.github.io/local-tools/share</loc>
-    <lastmod>2026-12-14T14:45:07.888Z</lastmod>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
   </url>
   <url>
     <loc>https://mehardiknaik.github.io/local-tools/share/send</loc>
-    <lastmod>2026-12-14T14:45:07.888Z</lastmod>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
   </url>
   <url>
     <loc>https://mehardiknaik.github.io/local-tools/share/chat</loc>
-    <lastmod>2026-12-14T14:45:07.888Z</lastmod>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
   </url>
   <url>
     <loc>https://mehardiknaik.github.io/local-tools/share/call</loc>
-    <lastmod>2026-12-14T14:45:07.888Z</lastmod>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/sip</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/step-up-sip</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/lumpsum</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/goal-planner</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/compound-interest</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/fd</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/calculators/emi</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/messaging</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mehardiknaik.github.io/local-tools/messaging/whatsapp</loc>
+    <lastmod>2026-12-16T13:24:00.217Z</lastmod>
   </url>
 </urlset>
