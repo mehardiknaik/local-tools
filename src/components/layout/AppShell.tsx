@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useId, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router';
 import { Button, Icon, cx } from '@/components/ui';
 import { categories, site } from '@/data/data';
 import { TopLoader } from '@/components/TopLoader';
@@ -150,6 +150,7 @@ const AppShell = () => {
 
       <main className={style.main}>
         <Breadcrumb />
+        <ScrollRestoration />
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>
