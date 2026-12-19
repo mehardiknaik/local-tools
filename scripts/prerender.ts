@@ -3,13 +3,15 @@
  *
  * For every static route it renders the app to HTML with the Node bundle in .ssr/,
  * injects the page's SEO tags, writes dist/<route>.html, generates the page's
- * social image, then writes sitemap.xml and robots.txt.
+ * social image, then writes sitemap.xml, robots.txt and the PWA files (scripts/pwa.ts).
  */
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import type * as ServerEntry from '../src/entry-server';
 import { renderOgImage } from './ogImage';
+import { writePwaFiles } from './pwa';
+import { captureScreenshots } from './screenshots';
 
 const DIST = path.resolve(process.cwd(), 'dist');
 const SERVER_ENTRY = path.resolve(process.cwd(), '.ssr/entry-server.js');
@@ -165,7 +167,7 @@ async function main() {
   process.env.NODE_ENV = 'production';
   const mod = await import(pathToFileURL(SERVER_ENTRY).href);
   const server: typeof ServerEntry = mod.default ?? mod;
-  const { site, absoluteUrl, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT } = server;
+  const { site, absoluteUrl, categories, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT } = server;
 
   const linkedTemplate = loadTemplate();
   // Index chunks before inlining: the template's own links mark CSS that is not a page chunk.
@@ -228,8 +230,27 @@ async function main() {
     writeFile('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`);
   }
 
+  const screenshots = await captureScreenshots(DIST, site.basePath, site.app.screenshots);
+
+  // Last: the service worker precaches every file written before it.
+  const precached = writePwaFiles({
+    dist: DIST,
+    basePath: site.basePath,
+    name: site.name,
+    shortName: site.app.shortName,
+    description: site.description,
+    lang: site.locale.replace('_', '-'),
+    themeColor: site.app.themeColor,
+    backgroundColor: site.app.backgroundColor,
+    shortcuts: categories.map((c) => ({ name: c.title, description: c.pageDesc, path: `/${c.id}/` })),
+    screenshots
+  });
+
   console.log(
     `\n✓ ${pages.length} pages, ${images.size} social images, sitemap.xml, robots.txt in dist/`
+  );
+  console.log(
+    `✓ manifest.webmanifest, icons, ${screenshots.length} screenshots, sw.js (${precached} files precached)`
   );
 }
 

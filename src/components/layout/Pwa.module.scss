@@ -1,0 +1,31 @@
+@use '../../styles/theme' as *;
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  margin-left: auto;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $surface;
+  color: $text;
+  box-shadow: $shadow-pop;
+  font-size: 14px;
+  // Clear the home indicator when installed on a phone.
+  margin-bottom: env(safe-area-inset-bottom);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  p {
+    flex: 1;
+  }
+}

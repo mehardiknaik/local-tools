@@ -25,6 +25,24 @@ export const site = {
   /** Twitter / X handle including @, or '' to omit. */
   twitter: '',
   themeColor: '#6750A4',
+  /** Installed app (manifest.webmanifest, written by scripts/pwa.ts). */
+  app: {
+    /** Name under the home-screen icon. Keep it to about 12 characters. */
+    shortName: 'Local Tools',
+    /** Title bar colour; matches the light theme-color meta tag (src/lib/theme.ts). */
+    themeColor: '#eaddff',
+    /** Splash screen background: the light theme's --bg. */
+    backgroundColor: '#fef7ff',
+    /**
+     * Pages captured at build time for the install dialog, each at desktop (wide)
+     * and phone (narrow) size. See scripts/screenshots.ts.
+     */
+    screenshots: [
+      { path: '/', label: 'All tools on the home page' },
+      { path: '/calculators/sip', label: 'SIP calculator' },
+      { path: '/messaging/whatsapp', label: 'WhatsApp message without saving the number' }
+    ]
+  },
   /** Default social image, or '' to auto-generate one per page at build time. */
   defaultImage: ''
 };

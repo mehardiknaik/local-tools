@@ -9,6 +9,7 @@ import App from '@/App';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/seo/head';
 import { BASENAME, absoluteUrl, site } from '@/seo/site';
 import { getPrerenderPaths, NOT_FOUND_PATH, routes } from '@/routes';
+import { categories } from '@/data/data';
 import '@/index.scss';
 
 /** What the build needs from a page's head: social image, sitemap entry. */
@@ -105,4 +106,12 @@ export async function render(path: string): Promise<RenderResult> {
   return { html, head, seo: readSeo(head, path) };
 }
 
-export { getPrerenderPaths, NOT_FOUND_PATH, site, absoluteUrl, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT };
+export {
+  getPrerenderPaths,
+  NOT_FOUND_PATH,
+  site,
+  absoluteUrl,
+  categories,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT
+};

@@ -5,6 +5,7 @@ import { createBrowserRouter, matchRoutes, RouterProvider, type RouteObject } fr
 import App from '@/App';
 import { routes } from '@/routes';
 import { BASENAME } from '@/seo/site';
+import { registerServiceWorker } from '@/lib/pwa';
 import '@/console';
 import '@/index.scss';
 
@@ -47,4 +48,5 @@ async function start() {
   }
 }
 
+registerServiceWorker();
 void start();

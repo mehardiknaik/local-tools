@@ -5,6 +5,7 @@ import { categories, site } from '@/data/data';
 import { TopLoader } from '@/components/TopLoader';
 import { setSidebarCollapsed, useSidebarCollapsed } from '@/lib/sidebar';
 import { ThemeToggle } from './ThemeToggle';
+import { InstallButton, PwaToast } from './Pwa';
 import style from './AppShell.module.scss';
 import { ErrorBoundary } from '../ErrorBoundary';
 import Breadcrumb from './Breadcrumb';
@@ -68,7 +69,10 @@ const AppShell = () => {
           <Icon name="menu" size={22} />
         </Button>
         <Brand />
-        <ThemeToggle className={style.topbarActions} />
+        <div className={style.topbarActions}>
+          <InstallButton />
+          <ThemeToggle />
+        </div>
       </header>
 
       <div
@@ -81,6 +85,7 @@ const AppShell = () => {
         <div className={style.sidebarHead}>
           <Brand />
           <div className={style.headActions}>
+            <InstallButton className={style.desktopOnly} />
             <ThemeToggle className={style.desktopOnly} />
             <Button
               variant="ghost"
@@ -155,6 +160,8 @@ const AppShell = () => {
           <Outlet />
         </ErrorBoundary>
       </main>
+
+      <PwaToast />
     </div>
   );
 };
