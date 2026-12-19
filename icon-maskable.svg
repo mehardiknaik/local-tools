@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Local Tools</title>
+  <!-- Full-bleed: the platform crops it to its own shape. The glyph stays inside the
+       safe zone (a circle of radius 205 at the centre). -->
+  <rect width="512" height="512" fill="#6750a4"/>
+  <g fill="#ffffff">
+    <rect x="152" y="152" width="96" height="96" rx="20"/>
+    <rect x="264" y="152" width="96" height="96" rx="20"/>
+    <rect x="152" y="264" width="96" height="96" rx="20"/>
+    <rect x="264" y="264" width="96" height="96" rx="20"/>
+  </g>
+</svg>

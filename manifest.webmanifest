@@ -1,0 +1,131 @@
+{
+  "id": "/local-tools/",
+  "name": "Local Tools",
+  "short_name": "Local Tools",
+  "description": "Free browser tools that keep your data on your devices: send files between devices, private video calls and more.",
+  "lang": "en-US",
+  "dir": "ltr",
+  "start_url": "/local-tools/",
+  "scope": "/local-tools/",
+  "display": "standalone",
+  "theme_color": "#eaddff",
+  "background_color": "#fef7ff",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/local-tools/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/local-tools/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/local-tools/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/local-tools/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/local-tools/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/local-tools/screenshots/wide-home.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "All tools on the home page"
+    },
+    {
+      "src": "/local-tools/screenshots/wide-calculators-sip.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "SIP calculator"
+    },
+    {
+      "src": "/local-tools/screenshots/wide-messaging-whatsapp.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "WhatsApp message without saving the number"
+    },
+    {
+      "src": "/local-tools/screenshots/narrow-home.png",
+      "sizes": "824x1784",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "All tools on the home page"
+    },
+    {
+      "src": "/local-tools/screenshots/narrow-calculators-sip.png",
+      "sizes": "824x1784",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "SIP calculator"
+    },
+    {
+      "src": "/local-tools/screenshots/narrow-messaging-whatsapp.png",
+      "sizes": "824x1784",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "WhatsApp message without saving the number"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Share Tools",
+      "description": "Send files and text to another device and make private video calls, peer to peer over WebRTC and end-to-end encrypted. No uploads, no accounts.",
+      "url": "/local-tools/share/",
+      "icons": [
+        {
+          "src": "/local-tools/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Calculators",
+      "description": "Free SIP, step-up SIP, lumpsum, goal, FD, compound interest and loan EMI calculators with year-by-year charts and tables. Runs in your browser: nothing is sent anywhere.",
+      "url": "/local-tools/calculators/",
+      "icons": [
+        {
+          "src": "/local-tools/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Messaging",
+      "description": "Message any phone number on WhatsApp without adding it to your contacts. Runs in your browser: nothing is sent anywhere but WhatsApp.",
+      "url": "/local-tools/messaging/",
+      "icons": [
+        {
+          "src": "/local-tools/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
