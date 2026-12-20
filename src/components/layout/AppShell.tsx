@@ -9,6 +9,7 @@ import { InstallButton, PwaToast } from './Pwa';
 import style from './AppShell.module.scss';
 import { ErrorBoundary } from '../ErrorBoundary';
 import Breadcrumb from './Breadcrumb';
+import NavlinkLink from '@/assets/images/navlink-link.svg?react';
 
 /** Adds style.active to the link of the current page. */
 const linkClass =
@@ -127,7 +128,8 @@ const AppShell = () => {
                 </NavLink>
                 <ul className={style.tools}>
                   {category.tools.map((tool) => (
-                    <li key={tool.id}>
+                    <li key={tool.id} className={style.toolItem}>
+                      <NavlinkLink className={style.toolConnector} aria-hidden="true" />
                       <NavLink
                         to={`${category.id}/${tool.slug}`}
                         className={linkClass(style.toolLink)}
