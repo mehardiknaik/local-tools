@@ -2,13 +2,13 @@
 'use strict';
 
 var CACHE_PREFIX = 'local-tools-';
-var CACHE = CACHE_PREFIX + "2e8a158eac0d";
+var CACHE = CACHE_PREFIX + "2601346bf8d0";
 var BASE = "/local-tools";
 var PRECACHE = [
   "/local-tools/404.html",
   "/local-tools/834.20f4123.js",
-  "/local-tools/app.26d63e4.css",
-  "/local-tools/app.26d63e4.js",
+  "/local-tools/app.804454e.css",
+  "/local-tools/app.804454e.js",
   "/local-tools/calculators/compound-interest",
   "/local-tools/calculators/emi",
   "/local-tools/calculators/fd",
