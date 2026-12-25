@@ -45,7 +45,7 @@ export const sharedConfig: Configuration = {
 const clientConfig: Configuration = {
   name: 'client',
   entry: { app: './src/index.tsx' },
-  target: ['web', 'es5'],
+  target: ['web', 'es2020'],
   output: {
     // Absolute public path so assets resolve from nested routes.
     publicPath: PUBLIC_URL

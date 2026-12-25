@@ -37,7 +37,7 @@ Local Tools: a static site of browser-only tools (file send, chat, video call, f
 - Path alias `@/` maps to `src/`.
 - Styles are SCSS modules (`*.module.scss`), class names in camelCase. Theme tokens are in `src/styles/_theme.scss`.
 - Code must render in Node at build time. Guard `window`, `document` and other browser APIs (see `typeof window` in `src/lib/share/pairing.ts`). Client-only components use `use(browser())`, as in `src/components/TopLoader.tsx`.
-- Client target is ES5 with `core-js` polyfills.
+- Client target is modern browser (Babel `target: "defaults"`, Webpack `web`, `es2020`). No polyfills.
 - Prettier and ESLint run on commit through Husky and lint-staged.
 
 ## Environment

@@ -1,4 +1,3 @@
-import 'core-js';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { StrictMode } from 'react';
 import { createBrowserRouter, matchRoutes, RouterProvider, type RouteObject } from 'react-router';

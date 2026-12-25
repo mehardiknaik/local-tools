@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useId, useState } from 'react';
+import { Suspense, useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router';
 import { Button, Icon, cx } from '@/components/ui';
 import { categories, site } from '@/data/data';
@@ -38,6 +38,17 @@ const AppShell = () => {
   const collapsed = useSidebarCollapsed();
   // Collapsed, the labels are hidden: show them as tooltips instead.
   const tip = (text: string) => (collapsed ? text : undefined);
+  const listRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const list = listRef.current;
+    const active = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !active) return;
+    const box = list.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.top >= box.top && item.bottom <= box.bottom) return;
+    list.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+  }, []);
 
   // While the drawer is open: Escape closes it, and the page behind does not
   // scroll (html[data-drawer] hides the page scrollbar, see AppShell.module.scss).
@@ -115,7 +126,7 @@ const AppShell = () => {
             <Icon name="home" size={18} /> <span className={style.label}>All tools</span>
           </NavLink>
 
-          <div className={style.categories}>
+          <div ref={listRef} className={style.categories}>
             {categories.map((category) => (
               <div key={category.id} className={style.group}>
                 <NavLink
